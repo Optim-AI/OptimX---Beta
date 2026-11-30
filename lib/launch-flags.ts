@@ -1,12 +1,13 @@
 /**
- * Features that are built but not open to everyone yet. While off, the sidebar shows "Soon" and
- * the page sits behind a "Coming soon" card (like UGC Studio).
+ * Ad Performance and Trends are launched: on everywhere by default.
  *
- * Switched per environment in Vercel (and .env.local), so the demo/staging site can show them to
- * Meta's reviewers while skalxai.app keeps "Coming soon":
- *   NEXT_PUBLIC_AD_PERFORMANCE_LIVE=true
- *   NEXT_PUBLIC_TRENDS_LIVE=true
- * NEXT_PUBLIC_ values are built into the page, so redeploy after changing them. Unset = off.
+ * Emergency off switch, per Vercel environment (and .env.local): set
+ *   NEXT_PUBLIC_AD_PERFORMANCE_LIVE=false
+ *   NEXT_PUBLIC_TRENDS_LIVE=false
+ * and redeploy. The sidebar then shows "Soon" and the page sits behind a "Coming soon" card.
+ * NEXT_PUBLIC_ values are built into the page, so a change needs a redeploy.
  */
-export const AD_PERFORMANCE_LIVE = process.env.NEXT_PUBLIC_AD_PERFORMANCE_LIVE === 'true';
-export const TRENDS_LIVE = process.env.NEXT_PUBLIC_TRENDS_LIVE === 'true';
+const isOff = (value: string | undefined) => value?.trim().toLowerCase() === 'false';
+
+export const AD_PERFORMANCE_LIVE = !isOff(process.env.NEXT_PUBLIC_AD_PERFORMANCE_LIVE);
+export const TRENDS_LIVE = !isOff(process.env.NEXT_PUBLIC_TRENDS_LIVE);
