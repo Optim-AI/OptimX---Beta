@@ -3,6 +3,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/signin', destination: '/auth/signin', permanent: true },
+      // Ad Performance, Trends and the poster pages send signed-out visitors to /login.
+      { source: '/login', destination: '/auth/signin', permanent: false },
       // Password-reset emails link to /reset-password (see pages/auth/forgot-password.tsx); the page lives under /auth.
       { source: '/reset-password', destination: '/auth/reset-password', permanent: false },
       { source: '/refund-cancellation', destination: '/terms-and-conditions', permanent: true },
